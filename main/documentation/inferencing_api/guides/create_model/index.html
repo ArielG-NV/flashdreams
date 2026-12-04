@@ -16,7 +16,7 @@
         <link rel="prev" href="../../">
       
       
-        <link rel="next" href="../stream_inference_pipeline/">
+        <link rel="next" href="../checkpoint_trust/">
       
       
         
@@ -1812,6 +1812,8 @@
       
         
       
+        
+      
     
     
     
@@ -1923,6 +1925,33 @@
     
   
   Interactive serving
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../demo_api/guides/synthetic_input/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Synthetic Input
 
     
   </span>
@@ -2158,6 +2187,8 @@
       
         
       
+        
+      
     
     
     
@@ -2331,6 +2362,33 @@
   
 </nav>
       
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../checkpoint_trust/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  DCP checkpoint trust
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -3063,7 +3121,8 @@ exactly one of <code>ci_cpu</code>, <code>ci_gpu</code>, or <code>manual</code>.
 <ul>
 <li>package imports and metadata;</li>
 <li>config names, component types, and derived-variant independence;</li>
-<li>matching checkpoint keys and tensor shapes;</li>
+<li>checkpoint-transform keys and tensor shapes, including duplicate destination
+  detection so dictionary overwrites cannot hide a many-to-one mapping;</li>
 <li>small-tensor component shapes and cache/reset behavior;</li>
 <li>pipeline execution with a fake model;</li>
 <li>application adapter flow with the reusable app's testing helpers.</li>
@@ -3135,13 +3194,13 @@ and the home gallery. <a href="../../../tools/build_website/">Build the website<
         
         
           
-          <a href="../stream_inference_pipeline/" class="md-footer__link md-footer__link--next" aria-label="Next: Stream inference pipeline">
+          <a href="../checkpoint_trust/" class="md-footer__link md-footer__link--next" aria-label="Next: DCP checkpoint trust">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Stream inference pipeline
+                DCP checkpoint trust
               </div>
             </div>
             <div class="md-footer__button md-icon">

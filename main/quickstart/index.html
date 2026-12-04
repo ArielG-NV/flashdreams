@@ -1812,6 +1812,8 @@
       
         
       
+        
+      
     
     
     
@@ -1923,6 +1925,33 @@
     
   
   Interactive serving
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../documentation/demo_api/guides/synthetic_input/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Synthetic Input
 
     
   </span>
@@ -2154,6 +2183,8 @@
       
         
       
+        
+      
     
     
     
@@ -2211,6 +2242,33 @@
     
   
   Create a model
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../documentation/inferencing_api/guides/checkpoint_trust/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  DCP checkpoint trust
 
     
   </span>
@@ -2867,6 +2925,7 @@ example:</p>
 
 <h2 id="install">Install</h2>
 <p>Ensure you are using a 48GB+ VRAM GPU, have CUDA installed, and have the CUDA toolkit installed (version that supports your GPU, likely 13+). Have a C++ compiler installed and added to your <code>PATH</code>. Ensure you have available 100 GB+ free storage.</p>
+<p>Windows requires Visual Studio Build Tools with the C++ build-tools and a modern Windows SDK.</p>
 <p>Next, clone FlashDreams:
 <div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/NVIDIA/flashdreams.git
 <span class="nb">cd</span><span class="w"> </span>flashdreams
@@ -2886,9 +2945,10 @@ read access to
 <p>Launch the interactive driving demo in a browser over WebRTC:
 <div class="highlight"><pre><span></span><code>uv<span class="w"> </span>run<span class="w"> </span>--no-sync<span class="w"> </span>flashdreams-run-v2<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>interactive-drive-omnidreams<span class="w"> </span>--mode<span class="w"> </span>webrtc<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--host<span class="w"> </span><span class="m">0</span>.0.0.0<span class="w"> </span>--port<span class="w"> </span><span class="m">8089</span>
-<span class="c1"># Open in browser: http://&lt;server-ip&gt;:8089/</span>
+<span class="w">    </span>--host<span class="w"> </span><span class="m">127</span>.0.0.1<span class="w"> </span>--port<span class="w"> </span><span class="m">8089</span>
+<span class="c1"># Open the link it prints in a browser.</span>
 </code></pre></div></p>
+<p>For another machine, configure <a href="../documentation/cli/#browser-access-and-pairing">browser pairing and remote access</a>.</p>
 <p>The first launch spends several minutes loading checkpoints and compiling kernels.</p>
 <p>See our <a href="../models/#running-a-model">How to Run a Model</a> for more information on the CLI run command to tune the arguments to your liking.</p>
 <ul>

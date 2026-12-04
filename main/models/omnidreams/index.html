@@ -1979,6 +1979,8 @@
       
         
       
+        
+      
     
     
     
@@ -2090,6 +2092,33 @@
     
   
   Interactive serving
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../documentation/demo_api/guides/synthetic_input/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Synthetic Input
 
     
   </span>
@@ -2321,6 +2350,8 @@
       
         
       
+        
+      
     
     
     
@@ -2378,6 +2409,33 @@
     
   
   Create a model
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../documentation/inferencing_api/guides/checkpoint_trust/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  DCP checkpoint trust
 
     
   </span>
@@ -3124,11 +3182,12 @@ runtime throughput.</p>
 <div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">HF_TOKEN</span><span class="o">=</span><span class="s2">&quot;&lt;your-hugging-face-token&gt;&quot;</span>
 uv<span class="w"> </span>sync<span class="w"> </span>--package<span class="w"> </span>flashdreams-omnidreams<span class="w"> </span>--extra<span class="w"> </span>interactive-drive<span class="w"> </span>--inexact
 uv<span class="w"> </span>run<span class="w"> </span>--no-sync<span class="w"> </span>flashdreams-run-v2<span class="w"> </span>crazy-robotaxi-omnidreams<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--mode<span class="w"> </span>webrtc<span class="w"> </span>--host<span class="w"> </span><span class="m">0</span>.0.0.0<span class="w"> </span>--port<span class="w"> </span><span class="m">8089</span>
+<span class="w">  </span>--mode<span class="w"> </span>webrtc<span class="w"> </span>--port<span class="w"> </span><span class="m">8089</span>
 
 <span class="c1"># use `--mode native-window` for launching a local-window to display gameplay intead of browser.</span>
 </code></pre></div>
-<p>Open <code>http://&lt;server-address&gt;:8089/</code> (<code>localhost</code> for a local browser).</p>
+<p>Open the link the runner prints. From another machine, see
+<a href="../../documentation/cli/#browser-access-and-pairing">browser access and pairing</a>.</p>
 <p>Continue with mode and map selection <a href="../../demos/crazy_robotaxi/#start-playing">here</a>.</p>
 <div class="fd-cta-row">
   <a class="fd-button" href="#crazy-robotaxi-presets">Demo Presets</a>
@@ -3143,8 +3202,8 @@ uv<span class="w"> </span>run<span class="w"> </span>--no-sync<span class="w"> <
 <span class="w">  </span>--preload-application
 
 uv<span class="w"> </span>run<span class="w"> </span>--no-sync<span class="w"> </span>flashdreams-run-v2<span class="w"> </span>interactive-drive-omnidreams<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--mode<span class="w"> </span>webrtc<span class="w"> </span>--host<span class="w"> </span><span class="m">0</span>.0.0.0<span class="w"> </span>--port<span class="w"> </span><span class="m">8089</span>
-<span class="c1"># Open http://127.0.0.1:8089/</span>
+<span class="w">  </span>--mode<span class="w"> </span>webrtc<span class="w"> </span>--port<span class="w"> </span><span class="m">8089</span>
+<span class="c1"># Open the link it prints.</span>
 </code></pre></div>
 <div class="fd-cta-row">
   <a class="fd-button" href="#interactive-drive-presets">Demo Presets</a>

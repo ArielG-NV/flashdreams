@@ -13,7 +13,7 @@
         <link rel="canonical" href="https://nvidia.github.io/flashdreams/main/documentation/demo_api/guides/profiling/">
       
       
-        <link rel="prev" href="../interactive_serving/">
+        <link rel="prev" href="../synthetic_input/">
       
       
         <link rel="next" href="../../api_reference/application/">
@@ -1816,6 +1816,8 @@
       
         
       
+        
+      
     
     
     
@@ -1943,6 +1945,33 @@
                   
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../synthetic_input/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Synthetic Input
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
     
   
   
@@ -2016,6 +2045,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Reading the report
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#comparing-a-performance-change" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Comparing a performance change
       </span>
     </span>
   </a>
@@ -2234,6 +2274,8 @@
       
         
       
+        
+      
     
     
     
@@ -2291,6 +2333,33 @@
     
   
   Create a model
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../inferencing_api/guides/checkpoint_trust/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  DCP checkpoint trust
 
     
   </span>
@@ -2884,6 +2953,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#comparing-a-performance-change" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Comparing a performance change
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#using-your-own-profiler" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2996,6 +3076,13 @@ produced the frame, such as <code>present.frame [step 5]</code>, so you can foll
 on screen back to the step that made it.</p>
 <p>FlashVSR and SwiftVR use their own <code>generate</code> method, so their reports have no
 <code>pipeline.*</code> ranges.</p>
+<h2 id="comparing-a-performance-change">Comparing a performance change</h2>
+<p>Record the command, commit, model/checkpoint, inputs, precision and hardware for
+both runs. Measure startup/compilation separately from warmed steady-state timing.
+Check the proposed change against the same reference: decode identical latents
+for decoder comparisons, and exercise cache/window boundaries and reset for
+streaming changes. Keep quality artifacts alongside timing results; faster
+presentation caused by dropping frames is not a generation-speed improvement.</p>
 <h2 id="using-your-own-profiler">Using your own profiler</h2>
 <p>A session runs with the profiler the application runner creates. To use your
 own, assign it at the start of <code>init()</code>, before registering a loop:</p>
@@ -3044,7 +3131,7 @@ own ranges and events:</p>
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../interactive_serving/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Interactive serving">
+          <a href="../synthetic_input/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Synthetic Input">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
@@ -3054,7 +3141,7 @@ own ranges and events:</p>
                 Previous
               </span>
               <div class="md-ellipsis">
-                Interactive serving
+                Synthetic Input
               </div>
             </div>
           </a>
