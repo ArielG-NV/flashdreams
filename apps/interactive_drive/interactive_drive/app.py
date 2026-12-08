@@ -494,12 +494,6 @@ class InteractiveDriveApplication(_InteractiveDriveApplicationBase):
         """Parse common driving options and enable BEV output for the HUD."""
         super().init(commandline_args)
         assert self._config is not None
-        self._config = InteractiveDriveConfig(
-            app=self._config.app,
-            total_blocks=self._config.total_blocks,
-            view_mode=self._config.view_mode,
-            no_ui=self._config.no_ui,
-        )
         if self._bev and not self._config.no_ui:
             self._config = replace(
                 self._config,

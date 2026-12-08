@@ -86,6 +86,7 @@ optional and follow the `--` separator:
 | `--view {rgb,hdmap,physx}` | Select the initial RGB, HD-map conditioning, or PhysX collider view. Default: `rgb`. The collider overlay is drawn from the rig's first camera only, since it debugs the physics rather than the conditioning, so in a grid it appears in the first cell and the other cells show their own conditioning. `physx` is offered only where the integration simulates colliders. |
 | `--no-ui` | Present model output directly without creating the HUD or rendering its BEV minimap. |
 | `--game-mode` | Enable the speed limit and collisions with scene actors and static map geometry. |
+| `--policy-mode MODE` | Let a driving policy control the vehicle. The available mode is `alpamayo2-super`. |
 | `--postprocess-preset NAME` | Start with a registered video post-processing preset enabled. Default: none. |
 | `--postprocess-device DEVICE` | Select the postprocessor device independently. Default: `cuda:0`. |
 | `--world-model-device DEVICE` | Select the model device. Default: `cuda:0`. |
@@ -178,6 +179,49 @@ the optional NVIDIA VFX dependency, installable with
 The downloaded default scene is
 `scenes/clipgt-0d404ff7-2b66-498c-b047-1ed8cded60d4.usdz`. Pass
 `-- --scene scene.usdz` to use a local scene instead.
+
+## Driving Policy
+
+A driving policy controls the vehicle using generated camera images and the
+vehicle’s recent motion.
+It replaces manual throttle and steering. It starts by braking while it collects
+1.5 seconds of history, then samples a trajectory after each generated block
+and follows it with a simple steering and speed controller. Policy inference
+runs synchronously, so this mode may be slower than interactive playback.
+
+The available policy mode is `alpamayo2-super`. It needs a CUDA GPU with enough
+free memory, model access on Hugging Face, and a separate Python 3.12
+environment. The Alpamayo and FlashDreams
+packages require different versions of PyTorch and Transformers. Set up
+[NVIDIA's Alpamayo 2 Super repository](https://github.com/NVlabs/alpamayo2)
+using its instructions, including model access. The policy worker was written
+against revision
+`59776920bbd981f2c989213bba5ee8594e71ed1d`. On ARM64 GB300, the
+upstream locked install selects CPU-only PyTorch; the test environment used
+`uv sync --locked --dev --no-install-package flash-attn`, followed by
+`uv pip install --index-url https://download.pytorch.org/whl/cu130 torch==2.10.0 torchvision==0.25.0`.
+This uses PyTorch SDPA and does not require flash-attn. On the upstream
+validated hardware, follow its normal locked setup. Point
+`ALPAMAYO2_SUPER_PYTHON` at that environment's Python executable. The worker
+runs from this FlashDreams source checkout and loads
+`nvidia/Alpamayo2-Super` on the first policy inference. Set
+`ALPAMAYO2_SUPER_MODEL_ID` to a local checkpoint directory to use downloaded
+weights. It uses CUDA device 0 in the worker's visible device set.
+
+```bash
+export ALPAMAYO2_SUPER_PYTHON=/path/to/alpamayo2/.venv/bin/python
+uv run flashdreams-run-v2 interactive-drive-cosmos3-nano-sim-auto --mode webrtc -- \
+    --policy-mode alpamayo2-super
+```
+
+Policy mode selects front wide, cross right, rear right, rear left, cross left,
+and front tele, in the order required by Cosmos3 Nano Sim Auto. It reorders
+the images for Alpamayo. The scene and world-model backend must provide
+generated RGB output for all six. An explicit `--camera` or `--views 7` may
+include extra cameras; front wide must remain first. The policy does not
+support distributed drives.
+Scene resets also clear the policy history. Inference failures stop the
+session and report the worker error; they do not switch to manual driving.
 
 ## Tests
 

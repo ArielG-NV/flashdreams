@@ -845,6 +845,7 @@ def test_interactive_drive_uses_regular_application_contract() -> None:
             physics_world=None,
             scene=object(),
             control_group=None,
+            policy=None,
         ),
     )
     loop.close()

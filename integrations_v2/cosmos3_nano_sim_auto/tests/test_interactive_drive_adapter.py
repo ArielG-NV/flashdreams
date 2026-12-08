@@ -253,3 +253,44 @@ def test_invalid_camera_presets_fail_before_preparing_assets(
         create_app().init(args)
     assert error.value.code == 2
     assert message in capsys.readouterr().err
+
+
+@pytest.mark.parametrize(
+    "selection, expected",
+    [([], (0, 1, 2, 4, 5, 6)), (["--views", "7"], tuple(range(7)))],
+)
+def test_policy_mode_uses_cosmos_rig_order(tmp_path, selection, expected):
+    from interactive_drive.policy import CAMERAS as POLICY_CAMERAS, PolicyDrive
+
+    app = create_app()
+    app.init(
+        [
+            "--scene",
+            str(tmp_path),
+            "--no-ui",
+            "--policy-mode",
+            "alpamayo2-super",
+            *selection,
+        ]
+    )
+    assert app._config.policy_mode == "alpamayo2-super"
+    names = app._config.app.camera_names
+    assert view_ids(names) == expected
+    assert names[0] == CAMERAS[0]
+    policy = PolicyDrive(names, app._config.app.vehicle)
+    assert tuple(names[index] for index in policy.view_indices) == POLICY_CAMERAS
+
+
+def test_policy_mode_rejects_a_rig_missing_required_views(tmp_path):
+    app = create_app()
+    with pytest.raises(ValueError, match="missing cameras"):
+        app.init(
+            [
+                "--scene",
+                str(tmp_path),
+                "--policy-mode",
+                "alpamayo2-super",
+                "--views",
+                "4",
+            ]
+        )

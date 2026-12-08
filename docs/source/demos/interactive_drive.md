@@ -29,6 +29,14 @@ scene and variant selection, driving telemetry, post-processing controls, and a
 
 <hr>
 
+## Driving Policy
+
+A driving policy can control the vehicle from the generated camera views and
+recent vehicle motion. Add `--policy-mode alpamayo2-super` after `--` in the
+demo command to use the available policy. It replaces manual steering and
+throttle. The policy needs a six-camera scene and a separate model environment.
+See the Interactive Drive README for setup and camera requirements.
+
 ## Controls
 
 <a id="apps-interactivedrive-readme--keyboard"></a>
@@ -108,6 +116,7 @@ access to `/dev/input/*` and the appropriate Linux driver:
 | `--view {rgb,hdmap,physx}` | Select the initial RGB, HD-map conditioning, or PhysX collider view. Default: `rgb`. | `cosmos3-nano-sim-auto` (`physx`) |
 | `--no-ui` | Present model output directly without creating the HUD or rendering its BEV minimap. | — |
 | `--game-mode` | Enable the speed limit. | `cosmos3-nano-sim-auto` (missing collision) |
+| `--policy-mode MODE` | Let a driving policy control the vehicle. Available: `alpamayo2-super`. | Distributed drives |
 | `--postprocess-preset NAME` | Start with a registered video post-processing preset enabled. Default: none. | — |
 | `--postprocess-device DEVICE` | Select the postprocessor device independently. Default: `cuda:0`. | — |
 | `--world-model-device DEVICE` | Select the model device. Default: `cuda:0`. | — |

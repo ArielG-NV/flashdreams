@@ -222,6 +222,7 @@ class InteractiveDriveConfig:
     total_blocks: int
     view_mode: ViewMode
     no_ui: bool = False
+    policy_mode: str | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -357,6 +358,7 @@ class InteractiveDriveModelState:
     """The mesh, so a rank can tell whether anybody is watching it."""
 
     physics_world: GamePhysicsWorld | None = None
+    policy: Any = None
 
     def restart(self, prompt: str | None = None) -> None:
         """Start the drive again, on a new prompt only if one is given.
@@ -521,9 +523,13 @@ class InteractiveDriveModelLoop(IModelLoop[InteractiveDriveModelState]):
             if state.first_chunk
             else state.backend.chunk_frames
         )
-        command = self._command()
+        if state.policy is not None:
+            command = state.policy.command(state.vehicle, state.next_timestamp_us)
+            commands, command_times_s = (command,), (0.0,)
+        else:
+            command = self._command()
+            commands, command_times_s = self._commands(chunk_size)
         state.last_command = command
-        commands, command_times_s = self._commands(chunk_size)
         trajectory = sample_chunk_trajectory(
             start_state=state.vehicle,
             start_timestamp_us=state.next_timestamp_us,
@@ -542,6 +548,8 @@ class InteractiveDriveModelLoop(IModelLoop[InteractiveDriveModelState]):
             else state.backend.render_next_chunk(trajectory)
         )
         finalize_metrics = state.backend.finalize()
+        if state.policy is not None:
+            state.policy.observe(trajectory, chunk)
         state.vehicle = trajectory.boundary_state_after_chunk
         state.next_timestamp_us = int(
             trajectory.timestamps_us[-1] + state.config.app.chunk.frame_interval_us
@@ -637,6 +645,9 @@ class InteractiveDriveModelLoop(IModelLoop[InteractiveDriveModelState]):
         self.state.reset_pending = True
 
     def close(self) -> None:
+        if self.state.policy is not None:
+            self.state.policy.close()
+            self.state.policy = None
         if self.state.backend is not None and self.state.owns_backend:
             self.state.backend.close()
         self.state.backend = None
@@ -674,6 +685,13 @@ class InteractiveDriveModelLoop(IModelLoop[InteractiveDriveModelState]):
         backend.load_scene(scene)
         backend.set_postprocess_enabled(state.postprocess_enabled)
         state.scene = scene
+        if state.config.policy_mode is not None:
+            if state.policy is None:
+                from interactive_drive.policy import PolicyDrive
+
+                state.policy = PolicyDrive(app_config.camera_names, app_config.vehicle)
+            else:
+                state.policy.reset()
         state.vehicle = state_from_initial_pose(
             scene.initial_rig_to_world,
             scene.initial_yaw_rad,
@@ -888,6 +906,11 @@ class _InteractiveDriveApplicationBase(IApplication):
         )
         parser.add_argument("--prompt")
         parser.add_argument(
+            "--policy-mode",
+            choices=("alpamayo2-super",),
+            help="Let a driving policy control the vehicle instead of manual controls.",
+        )
+        parser.add_argument(
             "--camera",
             default="camera_front_wide_120fov",
             help=(
@@ -946,6 +969,19 @@ class _InteractiveDriveApplicationBase(IApplication):
             type=Path,
         )
         args = parser.parse_args(list(commandline_args))
+        if args.policy_mode:
+            if (
+                self._parallel_context is not None
+                and self._parallel_context.world_size > 1
+            ):
+                raise ValueError(
+                    "Policy mode currently supports a single-process drive only."
+                )
+            from interactive_drive.policy import DEFAULT_CAMERAS, validate_cameras
+
+            if args.camera == "camera_front_wide_120fov":
+                args.camera = ",".join(DEFAULT_CAMERAS)
+            validate_cameras(_camera_rig(args.camera))
         scene = args.scene
         if scene is None:
             scene = download_default_scene()
@@ -999,6 +1035,7 @@ class _InteractiveDriveApplicationBase(IApplication):
             app=app_config,
             total_blocks=args.total_blocks,
             view_mode=args.view,
+            policy_mode=args.policy_mode,
             # A drive has one window and one driver however many ranks generate
             # it, so a rank nobody is watching builds no HUD rather than
             # building one and throwing it away. `--no-ui` on rank zero still
